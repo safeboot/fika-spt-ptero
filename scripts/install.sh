@@ -5,7 +5,7 @@
 set -e
 
 SPT_DIR=/mnt/server/SPT
-SPT_VERSION=${SPT_VERSION:-4.0.13-40087-2891fd4}
+SPT_VERSION=${SPT_VERSION:-4.1.3-40743-ddce41c}
 FIKA_VERSION=${FIKA_VERSION:-2.2.6}
 FIKA_MODE=${FIKA_MODE:-disabled}
 LISTEN_ALL_NETWORKS=${LISTEN_ALL_NETWORKS:-true}
@@ -38,7 +38,7 @@ if [[ -f "$SPT_DIR/SPT.Server.Linux" ]]; then
 else
     echo "Downloading SPT $SPT_VERSION..."
     mkdir -p /mnt/server
-    curl -L "https://spt-releases.modd.in/SPT-${SPT_VERSION}.7z" -o /mnt/server/spt.7z
+    curl -L "https://mirror.sp-tushonka.com/releases/SPT-${SPT_VERSION}.7z" -o /mnt/server/spt.7z
     7za x /mnt/server/spt.7z -o/mnt/server
     rm /mnt/server/spt.7z
     mkdir -p "$SPT_DIR/user/mods" "$SPT_DIR/user/profiles"
