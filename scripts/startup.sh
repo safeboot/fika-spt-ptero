@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-# Runtime tools (jq, 7zz, curl, exiftool, unzip, tar) and the .NET 9 ASP.NET
-# runtime are provided by the custom image (ghcr.io/djhype/fika-spt-ptero).
+# Runtime tools (jq, 7zz, curl, exiftool, unzip, tar) and the .NET 10 ASP.NET
+# runtime are provided by the custom image (ghcr.io/safeboot/fika-spt-ptero).
 # The container root filesystem is read-only; only /home/container is writable.
 
 # Paths
@@ -15,7 +15,7 @@ BACKUP_DIR_NAME=${BACKUP_DIR:-backups}
 BACKUP_ROOT=$MOUNTED_DIR/$BACKUP_DIR_NAME
 
 # SPT version
-SPT_VERSION=${SPT_VERSION:-4.1.3-40743-ddce41c}
+SPT_VERSION=${SPT_VERSION:-4.1.6-40743-731d7a2}
 SPT_VERSION_SHORT=$(echo $SPT_VERSION | cut -d '-' -f 1)
 SPT_BACKUP_DIR=$BACKUP_ROOT/spt/$(date +%Y%m%dT%H%M)
 FORCE_SPT_VERSION=${FORCE_SPT_VERSION:=}
@@ -23,7 +23,7 @@ FORCED_SPT_VERSION_ARCHIVE=SPT-${FORCE_SPT_VERSION}.7z
 AUTO_UPDATE_SPT=${AUTO_UPDATE_SPT:-false}
 
 # Fika
-FIKA_VERSION=${FIKA_VERSION:-2.2.6}
+FIKA_VERSION=${FIKA_VERSION:-2.4.2}
 FIKA_MODE=${FIKA_MODE:-disabled}
 FIKA_BACKUP_DIR=$BACKUP_ROOT/fika/$(date +%Y%m%dT%H%M)
 FIKA_CONFIG_PATH=assets/configs/fika.jsonc
@@ -95,8 +95,8 @@ install_spt() {
         echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
         cd ${MOUNTED_DIR}
         if [[ ! -f ${FORCED_SPT_VERSION_ARCHIVE} ]]; then
-        echo "Downloading https://mirror.sp-tushonka.com/releases/SPT-${FORCE_SPT_VERSION}.7z"
-        curl -sL "https://mirror.sp-tushonka.com/releases/SPT-${FORCE_SPT_VERSION}.7z" \
+        echo "Downloading https://mirror.sp-tushonka.com/builds/SPT-${FORCE_SPT_VERSION}.7z"
+        curl -sL "https://mirror.sp-tushonka.com/builds/SPT-${FORCE_SPT_VERSION}.7z" \
             -o ${FORCED_SPT_VERSION_ARCHIVE}
             rm -rf $SPT_DATA_DIR
             7zz x ${FORCED_SPT_VERSION_ARCHIVE} -o${MOUNTED_DIR} -aoa
@@ -107,7 +107,7 @@ install_spt() {
     else
         rm -rf $SPT_DATA_DIR
         echo "Downloading SPT $SPT_VERSION"
-        curl -sL "https://mirror.sp-tushonka.com/releases/SPT-${SPT_VERSION}.7z" -o "${MOUNTED_DIR}/spt.7z"
+        curl -sL "https://mirror.sp-tushonka.com/builds/SPT-${SPT_VERSION}.7z" -o "${MOUNTED_DIR}/spt.7z"
         7zz x "${MOUNTED_DIR}/spt.7z" -o${MOUNTED_DIR} -aoa
         rm "${MOUNTED_DIR}/spt.7z"
     fi

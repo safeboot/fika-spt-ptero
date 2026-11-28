@@ -4,9 +4,9 @@
 # Server files destination: /mnt/server (= /home/container at runtime)
 set -e
 
-SPT_DIR=/mnt/server/SPT
-SPT_VERSION=${SPT_VERSION:-4.1.3-40743-ddce41c}
-FIKA_VERSION=${FIKA_VERSION:-2.2.6}
+SPT_DIR=/mnt/server/SPT_Runtime
+SPT_VERSION=${SPT_VERSION:-4.1.6-40743-731d7a2}
+FIKA_VERSION=${FIKA_VERSION:-2.4.2}
 FIKA_MODE=${FIKA_MODE:-disabled}
 LISTEN_ALL_NETWORKS=${LISTEN_ALL_NETWORKS:-true}
 
@@ -32,13 +32,13 @@ apt-get install -y -q --no-install-recommends \
 echo "Tools installed"
 
 # Install SPT if not already present
-# SPT archive extracts with a top-level SPT/ directory, so binary lands at /mnt/server/SPT/SPT.Server.Linux
+# SPT 4.1.x archive extracts with a top-level SPT_Runtime/ directory, so binary lands at /mnt/server/SPT_Runtime/SPT.Server.Linux
 if [[ -f "$SPT_DIR/SPT.Server.Linux" ]]; then
     echo "SPT server binary found at $SPT_DIR, skipping download"
 else
     echo "Downloading SPT $SPT_VERSION..."
     mkdir -p /mnt/server
-    curl -L "https://mirror.sp-tushonka.com/releases/SPT-${SPT_VERSION}.7z" -o /mnt/server/spt.7z
+    curl -L "https://mirror.sp-tushonka.com/builds/SPT-${SPT_VERSION}.7z" -o /mnt/server/spt.7z
     7za x /mnt/server/spt.7z -o/mnt/server
     rm /mnt/server/spt.7z
     mkdir -p "$SPT_DIR/user/mods" "$SPT_DIR/user/profiles"

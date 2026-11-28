@@ -11,7 +11,7 @@
     "description": "Single Player Tarkov (SPT) server with optional Fika multiplayer mod. Based on https://github.com/zhliau/fika-spt-server-docker.",
     "features": null,
     "docker_images": {
-        "SPT and Fika dotnet 9 Pterodactyl": "ghcr.io/djhype/fika-spt-ptero"
+        "SPT and Fika dotnet 10 Pterodactyl": "ghcr.io/safeboot/fika-spt-ptero"
     },
     "file_denylist": [],
     "startup": "bash /home/container/startup.sh",
@@ -31,9 +31,9 @@
     "variables": [
         {
             "name": "SPT Version",
-            "description": "SPT release version string. Format: VERSION-EFT_BUILD-GIT_SHA (e.g. 4.0.13-40087-2891fd4). Find valid versions at https://spt-releases.modd.in/",
+            "description": "SPT release version string. Format: VERSION-EFT_BUILD-GIT_SHA (e.g. 4.1.6-40743-731d7a2). Find valid versions at https://github.com/SP-Tushonka/build/releases",
             "env_variable": "SPT_VERSION",
-            "default_value": "4.0.13-40087-2891fd4",
+            "default_value": "4.1.6-40743-731d7a2",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:40",
@@ -41,9 +41,9 @@
         },
         {
             "name": "Fika Version",
-            "description": "Fika server mod version to install or validate (e.g. 2.2.6). Only used when FIKA_MODE is not disabled.",
+            "description": "Fika server mod version to install or validate (e.g. 2.4.2). Only used when FIKA_MODE is not disabled.",
             "env_variable": "FIKA_VERSION",
-            "default_value": "2.2.6",
+            "default_value": "2.4.2",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:20",
@@ -131,7 +131,7 @@
         },
         {
             "name": "Install Other Mods",
-            "description": "Enable automatic mod downloader. Downloads and installs mods from MOD_URLS_TO_DOWNLOAD or SPT/mods_download/mod_urls_to_download.txt on each startup.",
+            "description": "Enable automatic mod downloader. Downloads and installs mods from MOD_URLS_TO_DOWNLOAD or SPT_Runtime/mod_download/mod_urls_to_download.txt on each startup.",
             "env_variable": "INSTALL_OTHER_MODS",
             "default_value": "0",
             "user_viewable": true,

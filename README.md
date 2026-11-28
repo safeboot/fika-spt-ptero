@@ -14,20 +14,20 @@ The egg ships everything as a single importable file (`egg-spt-fika.json`) and i
 - ⬆️ **Auto-update** — optionally update SPT and/or Fika on a version mismatch at startup.
 - ⬇️ **Mod auto-installer** — download and install additional mods from a URL list.
 - 🌐 **Port-aware** — binds SPT to the Pterodactyl-allocated port automatically.
-- 🐳 **Custom runtime image** — .NET 9 ASP.NET runtime + tools, published to GHCR via CI.
+- 🐳 **Custom runtime image** — .NET 10 ASP.NET runtime + tools, published to GHCR via CI.
 
 ---
 
 ## Requirements
 
 - A Pterodactyl panel + Wings node.
-- The runtime image — already published at `ghcr.io/djhype/fika-spt-ptero` (public). If you fork this repo, publish your own (see [Runtime image](#runtime-image)).
+- The runtime image — already published at `ghcr.io/safeboot/fika-spt-ptero` (public). If you fork this repo, publish your own (see [Runtime image](#runtime-image)).
 
 ---
 
 ## Quick start
 
-1. In the panel: **Admin → Nests → Import Egg** → upload `egg-spt-fika.json` (from the [latest release](https://github.com/djhype/fika-spt-ptero/releases)).
+1. In the panel: **Admin → Nests → Import Egg** → upload `egg-spt-fika.json` (from the [latest release](https://github.com/safeboot/fika-spt-ptero/releases)).
 2. Create a server using the **SPT and Fika** egg.
    - Set **`BACKEND_IP`** to the IP your players use to reach the server (e.g. its LAN IP). **This is required for remote clients** — see [Connecting clients](#connecting-clients).
    - Set `FIKA_MODE` to `install` or `auto-update` if you want Fika.
@@ -41,8 +41,8 @@ The egg ships everything as a single importable file (`egg-spt-fika.json`) and i
 | Variable | Default | Description |
 |---|---|---|
 | `BACKEND_IP` | *(empty)* | **Set this for remote clients.** The IP/hostname clients use to reach the server (its LAN or public IP, e.g. `192.168.1.50`). Written to SPT's `backendIp`. Leave blank only if the client runs on the same host. See [Connecting clients](#connecting-clients). |
-| `SPT_VERSION` | `4.0.13-40087-2891fd4` | SPT release string (`VERSION-EFT_BUILD-GIT_SHA`). |
-| `FIKA_VERSION` | `2.2.6` | Fika server mod version. |
+| `SPT_VERSION` | `4.1.6-40743-731d7a2` | SPT release string (`VERSION-EFT_BUILD-GIT_SHA`). |
+| `FIKA_VERSION` | `2.4.2` | Fika server mod version. |
 | `FIKA_MODE` | `disabled` | `disabled` / `install` / `auto-update` / `custom`. |
 | `AUTO_UPDATE_SPT` | `0` | Auto-update SPT on a version mismatch at startup. |
 | `FORCE_SPT_VERSION` | *(empty)* | Force a specific SPT version (disables auto-update). |
@@ -72,14 +72,14 @@ If `BACKEND_IP` is left blank, `backendIp` falls back to `0.0.0.0`. The launcher
 
 ## Mod auto-installer
 
-Set `INSTALL_OTHER_MODS=1` and put space-separated URLs in `MOD_URLS_TO_DOWNLOAD` (or one per line in `SPT/mod_download/mod_urls_to_download.txt`). On each start the server will:
+Set `INSTALL_OTHER_MODS=1` and put space-separated URLs in `MOD_URLS_TO_DOWNLOAD` (or one per line in `SPT_Runtime/mod_download/mod_urls_to_download.txt`). On each start the server will:
 
 - Download new URLs (skipping ones already recorded in `mod_urls_downloaded.txt`).
 - Extract `.zip` / `.7z` / `.tar*` archives.
 - Place `BepInEx/plugins`, `SPT/`, and `user/` trees and loose `.dll`s into the right locations.
-- Move anything it can't auto-place into `SPT/mod_download/remains/` for manual handling.
+- Move anything it can't auto-place into `SPT_Runtime/mod_download/remains/` for manual handling.
 
-Full details are logged to `SPT/mod_download/download_unzip_install_mods.log`.
+Full details are logged to `SPT_Runtime/mod_download/download_unzip_install_mods.log`.
 
 > ⚠️ Like upstream, this is a best-effort drag-and-drop installer — it does **not** check mod versions or compatibility. Server-side mods configured by external tools (e.g. ServerValueModifier) should be copied over from a working install along with their config.
 
@@ -87,9 +87,9 @@ Full details are logged to `SPT/mod_download/download_unzip_install_mods.log`.
 
 ## Runtime image
 
-Pterodactyl launches a server by injecting the startup command into the `STARTUP` environment variable and relying on the image's entrypoint to execute it. No prebuilt image has **both** the .NET 9 runtime SPT needs **and** that Pterodactyl entrypoint, so this repo builds a small one:
+Pterodactyl launches a server by injecting the startup command into the `STARTUP` environment variable and relying on the image's entrypoint to execute it. No prebuilt image has **both** the .NET 10 runtime SPT needs **and** that Pterodactyl entrypoint, so this repo builds a small one:
 
-- Base: `mcr.microsoft.com/dotnet/aspnet:9.0-bookworm-slim` (ASP.NET 9 runtime, OpenSSL 3, ICU).
+- Base: `mcr.microsoft.com/dotnet/aspnet:10.0.15-noble` (ASP.NET 10 runtime, OpenSSL 3, ICU).
 - Adds: `jq`, `7zz`, `curl`, `exiftool`, `unzip`, `tar`.
 - Adds: a non-root `container` user and a Pterodactyl-style entrypoint that evaluates `$STARTUP`.
 
