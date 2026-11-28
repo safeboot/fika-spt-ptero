@@ -7,7 +7,7 @@ set -e
 
 # Paths
 MOUNTED_DIR=/home/container
-SPT_DIR=$MOUNTED_DIR/SPT
+SPT_DIR=$MOUNTED_DIR/SPT_Runtime
 SPT_BINARY=SPT.Server.Linux
 SPT_DATA_DIR=$SPT_DIR/SPT_Data
 
@@ -15,7 +15,7 @@ BACKUP_DIR_NAME=${BACKUP_DIR:-backups}
 BACKUP_ROOT=$MOUNTED_DIR/$BACKUP_DIR_NAME
 
 # SPT version
-SPT_VERSION=${SPT_VERSION:-4.0.13-40087-2891fd4}
+SPT_VERSION=${SPT_VERSION:-4.1.3-40743-ddce41c}
 SPT_VERSION_SHORT=$(echo $SPT_VERSION | cut -d '-' -f 1)
 SPT_BACKUP_DIR=$BACKUP_ROOT/spt/$(date +%Y%m%dT%H%M)
 FORCE_SPT_VERSION=${FORCE_SPT_VERSION:=}
@@ -95,9 +95,9 @@ install_spt() {
         echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
         cd ${MOUNTED_DIR}
         if [[ ! -f ${FORCED_SPT_VERSION_ARCHIVE} ]]; then
-            echo "Downloading https://spt-releases.modd.in/SPT-${FORCE_SPT_VERSION}.7z"
-            curl -sL "https://spt-releases.modd.in/SPT-${FORCE_SPT_VERSION}.7z" \
-                -o ${FORCED_SPT_VERSION_ARCHIVE}
+        echo "Downloading https://mirror.sp-tushonka.com/releases/SPT-${FORCE_SPT_VERSION}.7z"
+        curl -sL "https://mirror.sp-tushonka.com/releases/SPT-${FORCE_SPT_VERSION}.7z" \
+            -o ${FORCED_SPT_VERSION_ARCHIVE}
             rm -rf $SPT_DATA_DIR
             7zz x ${FORCED_SPT_VERSION_ARCHIVE} -o${MOUNTED_DIR} -aoa
         else
@@ -107,7 +107,7 @@ install_spt() {
     else
         rm -rf $SPT_DATA_DIR
         echo "Downloading SPT $SPT_VERSION"
-        curl -sL "https://spt-releases.modd.in/SPT-${SPT_VERSION}.7z" -o "${MOUNTED_DIR}/spt.7z"
+        curl -sL "https://mirror.sp-tushonka.com/releases/SPT-${SPT_VERSION}.7z" -o "${MOUNTED_DIR}/spt.7z"
         7zz x "${MOUNTED_DIR}/spt.7z" -o${MOUNTED_DIR} -aoa
         rm "${MOUNTED_DIR}/spt.7z"
     fi
