@@ -1,9 +1,9 @@
 # Pterodactyl-compatible runtime image for SPT + Fika.
-# Base: official .NET 9 ASP.NET runtime (correct OpenSSL 3 / ICU, required by SPT.Server.Linux).
+# Base: official .NET 10 ASP.NET runtime (correct OpenSSL 3 / ICU, required by SPT.Server.Linux).
 # Adds: the tools startup.sh needs, a non-root 'container' user, and a Pterodactyl
 #       entrypoint that evaluates the $STARTUP environment variable (the mechanism
 #       Wings uses to launch a server).
-FROM mcr.microsoft.com/dotnet/aspnet:9.0-bookworm-slim
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble-chiseled
 
 RUN apt-get update -y \
  && apt-get install -y --no-install-recommends \
